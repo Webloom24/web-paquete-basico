@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html>
+<head>
+            <style>.lw { font-size: 60px; }</style>
+        </head>
+        <body>
+            
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hot Dog Express - Los Mejores Perros Calientes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Raleway:wght@400;600;700&amp;display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Raleway', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        /* === NAVEGACIÓN STICKY === */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(44, 44, 44, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .navbar .logo-nav {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.8rem;
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #ff6b35;
+        }
+        
+        /* Menú hamburguesa móvil */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+        
+        /* === SECCIÓN 1: HERO === */
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '🌭';
+            position: absolute;
+            font-size: 20rem;
+            opacity: 0.08;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-15deg);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(-50%, -50%) rotate(-15deg); }
+            50% { transform: translate(-50%, -55%) rotate(-15deg); }
+        }
+        
+        .logo {
+            font-family: 'Bebas Neue', cursive;
+            font-size: clamp(3.5rem, 10vw, 6rem);
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+            animation: slideDown 1s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .tagline {
+            font-size: clamp(1.3rem, 3vw, 2rem);
+            color: white;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+            animation: slideDown 1s ease-out 0.2s both;
+        }
+        
+        .description {
+            max-width: 700px;
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            color: white;
+            margin-bottom: 3rem;
+            line-height: 1.9;
+            position: relative;
+            z-index: 1;
+            animation: slideDown 1s ease-out 0.4s both;
+        }
+        
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1000px;
+            margin-bottom: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .info-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            transition: all 0.4s ease;
+            animation: slideUp 1s ease-out 0.6s both;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .info-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .info-card .icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .info-card h3 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.7rem;
+            color: #ff6b35;
+            margin-bottom: 0.5rem;
+        }
+        
+        .info-card p {
+            color: #666;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 1.3rem 3.5rem;
+            background: white;
+            color: #ff6b35;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 1s ease-out 0.8s both;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.08);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.45);
+            background: #fff5f0;
+        }
+        
+        /* === SECCIÓN 2: MENÚ DE PRODUCTOS === */
+        .menu-section {
+            padding: 5rem 2rem;
+            background: #f8f8f8;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-header h2 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: #2c2c2c;
+            margin-bottom: 1rem;
+        }
+        
+        .section-header p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .menu-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .menu-item-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .menu-item-image::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        .menu-item-content {
+            padding: 2rem;
+        }
+        
+        .menu-item-content h3 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            color: #2c2c2c;
+            margin-bottom: 0.5rem;
+        }
+        
+        .menu-item-content p {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .menu-item-price {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.8rem;
+            color: #ff6b35;
+            margin-bottom: 1rem;
+        }
+        
+        .menu-item-button {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background: #ff6b35;
+            color: white;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.3rem;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .menu-item-button:hover {
+            background: #e55a28;
+            transform: scale(1.05);
+        }
+        
+        /* === SECCIÓN 3: CONTACTO === */
+        .contact-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            color: white;
+        }
+        
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+        
+        .contact-info {
+            padding: 2rem;
+        }
+        
+        .contact-info h2 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3rem;
+            color: #ff6b35;
+            margin-bottom: 2rem;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .contact-detail .icon {
+            font-size: 2.5rem;
+        }
+        
+        .contact-detail div h4 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.5rem;
+            color: #ff6b35;
+            margin-bottom: 0.3rem;
+        }
+        
+        /* Formulario de contacto */
+        .contact-form {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .contact-form h3 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
+            color: #ff6b35;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #ff6b35;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(255, 107, 53, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-family: 'Raleway', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff6b35;
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .submit-button {
+            width: 100%;
+            padding: 1.2rem;
+            background: #ff6b35;
+            color: white;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.8rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-button:hover {
+            background: #e55a28;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.4);
+        }
+        
+        /* === BOTÓN FLOTANTE WHATSAPP === */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 65px;
+            height: 65px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 999;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.15);
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.7);
+            animation: none;
+        }
+        
+        .whatsapp-float svg {
+            width: 38px;
+            height: 38px;
+            fill: white;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+        
+        .footer p {
+            margin-bottom: 0.5rem;
+        }
+        
+        .social-links {
+            margin: 1.5rem 0;
+        }
+        
+        .social-links a {
+            color: #ff6b35;
+            text-decoration: none;
+            margin: 0 1rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: #f7931e;
+        }
+        
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(44, 44, 44, 0.98);
+                flex-direction: column;
+                padding: 1rem 0;
+                gap: 0;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                padding: 1rem 2rem;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .hero-section::before {
+                font-size: 10rem;
+            }
+            
+            .info-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .whatsapp-float {
+                bottom: 1.5rem;
+                right: 1.5rem;
+                width: 60px;
+                height: 60px;
+            }
+        }
+    </style>
+
+
+    <!-- NAVEGACIÓN -->
+    <nav class="navbar">
+        <a href="#inicio" class="logo-nav">🌭 HOT DOG EXPRESS</a>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#menu">Menú</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- SECCIÓN 1: HERO -->
+    <section class="hero-section" id="inicio">
+        <h1 class="logo">🌭 HOT DOG EXPRESS</h1>
+        <p class="tagline">Los mejores perros calientes de la ciudad</p>
+        
+        <p class="description">
+            Perros calientes artesanales preparados con ingredientes frescos y las mejores salsas caseras. 
+            Más de 10 años deleitando paladares con nuestro sabor único y auténtico.
+        </p>
+        
+        <div class="info-cards">
+            <div class="info-card">
+                <div class="icon">📍</div>
+                <h3>Ubicación</h3>
+                <p>Calle 45 #23-67<br>Bucaramanga, Santander</p>
+            </div>
+            
+            <div class="info-card">
+                <div class="icon">🕐</div>
+                <h3>Horario</h3>
+                <p>Lunes a Domingo<br>5:00 PM - 12:00 AM</p>
+            </div>
+            
+            <div class="info-card">
+                <div class="icon">🚚</div>
+                <h3>Domicilios</h3>
+                <p>Entrega rápida<br>Gratis desde $25.000</p>
+            </div>
+        </div>
+        
+        <a href="#menu" class="cta-button">VER NUESTRO MENÚ</a>
+    </section>
+    
+    <!-- SECCIÓN 2: MENÚ -->
+    <section class="menu-section" id="menu">
+        <div class="section-header">
+            <h2>Nuestro Menú</h2>
+            <p>Descubre nuestras deliciosas opciones preparadas con amor</p>
+        </div>
+        
+        <div class="menu-grid">
+            <div class="menu-item">
+                <div class="menu-item-image">🌭</div>
+                <div class="menu-item-content">
+                    <h3>Perro Clásico</h3>
+                    <p>Salchicha premium, salsas caseras, queso y papas chips</p>
+                    <div class="menu-item-price">$8.000</div>
+                    <a href="https://wa.me/573154674742?text=Quiero%20pedir%20un%20Perro%20Clásico" class="menu-item-button">PEDIR AHORA</a>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="menu-item-image">🌭✨</div>
+                <div class="menu-item-content">
+                    <h3>Perro Especial</h3>
+                    <p>Doble salchicha, tocineta, queso gratinado y salsas premium</p>
+                    <div class="menu-item-price">$12.000</div>
+                    <a href="https://wa.me/573154674742?text=Quiero%20pedir%20un%20Perro%20Especial" class="menu-item-button">PEDIR AHORA</a>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="menu-item-image">🌭🔥</div>
+                <div class="menu-item-content">
+                    <h3>Perro Express</h3>
+                    <p>Triple salchicha, carne, queso, tocineta y todos los aderezos</p>
+                    <div class="menu-item-price">$16.000</div>
+                    <a href="https://wa.me/573154674742?text=Quiero%20pedir%20un%20Perro%20Express" class="menu-item-button">PEDIR AHORA</a>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="menu-item-image">🍟</div>
+                <div class="menu-item-content">
+                    <h3>Papas Locas</h3>
+                    <p>Papas artesanales con carne, pollo, queso y salsas especiales</p>
+                    <div class="menu-item-price">$10.000</div>
+                    <a href="https://wa.me/573154674742?text=Quiero%20pedir%20Papas%20Locas" class="menu-item-button">PEDIR AHORA</a>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="menu-item-image">🥤</div>
+                <div class="menu-item-content">
+                    <h3>Combo Personal</h3>
+                    <p>Perro clásico + papas francesas + gaseosa</p>
+                    <div class="menu-item-price">$12.000</div>
+                    <a href="https://wa.me/573154674742?text=Quiero%20pedir%20un%20Combo%20Personal" class="menu-item-button">PEDIR AHORA</a>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="menu-item-image">🎉</div>
+                <div class="menu-item-content">
+                    <h3>Combo Familiar</h3>
+                    <p>4 perros + papas grandes + 2 gaseosas 1.5L</p>
+                    <div class="menu-item-price">$42.000</div>
+                    <a href="https://wa.me/573154674742?text=Quiero%20pedir%20un%20Combo%20Familiar" class="menu-item-button">PEDIR AHORA</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- SECCIÓN 3: CONTACTO -->
+    <section class="contact-section" id="contacto">
+        <div class="section-header" style="margin-bottom: 3rem;">
+            <h2 style="color: white;">Contáctanos</h2>
+            <p style="color: rgba(255,255,255,0.8);">Estamos aquí para atenderte</p>
+        </div>
+        
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Encuéntranos</h2>
+                
+                <div class="contact-detail">
+                    <div class="icon">📍</div>
+                    <div>
+                        <h4>Dirección</h4>
+                        <p>Calle 45 #23-67<br>Bucaramanga, Santander</p>
+                    </div>
+                </div>
+                
+                <div class="contact-detail">
+                    <div class="icon">📞</div>
+                    <div>
+                        <h4>Teléfono</h4>
+                        <p>315 467 4742</p>
+                    </div>
+                </div>
+                
+                <div class="contact-detail">
+                    <div class="icon">🕐</div>
+                    <div>
+                        <h4>Horario</h4>
+                        <p>Lunes a Domingo<br>5:00 PM - 12:00 AM</p>
+                    </div>
+                </div>
+                
+                <div class="contact-detail">
+                    <div class="icon">🚚</div>
+                    <div>
+                        <h4>Domicilios</h4>
+                        <p>Entrega en toda la ciudad<br>Gratis desde $25.000</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <h3>Envíanos un Mensaje</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label>Nombre</label>
+                        <input type="text" name="nombre" placeholder="Tu nombre completo" required="">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="tel" name="telefono" placeholder="300 123 4567" required="">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Mensaje</label>
+                        <textarea name="mensaje" placeholder="Cuéntanos cómo podemos ayudarte..." required=""></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-button">ENVIAR MENSAJE</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <a href="https://wa.me/573154674742?text=Hola%20Hot%20Dog%20Express,%20quiero%20hacer%20un%20pedido" class="whatsapp-float" target="_blank" title="Chatea con nosotros">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 0c-8.837 0-16 7.163-16 16 0 2.825 0.737 5.607 2.137 8.048l-2.137 7.952 7.933-2.127c2.42 1.37 5.173 2.127 8.067 2.127 8.837 0 16-7.163 16-16s-7.163-16-16-16zM16 29.467c-2.482 0-4.908-0.646-7.07-1.87l-0.507-0.292-5.245 1.408 1.408-5.245-0.292-0.507c-1.224-2.162-1.87-4.588-1.87-7.070 0-7.515 6.118-13.633 13.633-13.633s13.633 6.118 13.633 13.633-6.118 13.633-13.633 13.633zM21.933 18.667c-0.382-0.191-2.267-1.119-2.619-1.247s-0.607-0.191-0.863 0.191c-0.256 0.382-0.991 1.247-1.215 1.503s-0.447 0.287-0.829 0.096c-0.382-0.191-1.613-0.595-3.071-1.894-1.135-1.012-1.901-2.262-2.124-2.644s-0.024-0.589 0.168-0.779c0.172-0.171 0.382-0.446 0.573-0.669s0.256-0.382 0.382-0.638c0.127-0.256 0.064-0.478-0.032-0.669s-0.863-2.076-1.183-2.843c-0.311-0.747-0.627-0.646-0.863-0.658-0.223-0.012-0.478-0.015-0.733-0.015s-0.669 0.096-1.021 0.478c-0.351 0.382-1.343 1.311-1.343 3.197s1.375 3.707 1.567 3.963c0.191 0.256 2.704 4.13 6.553 5.791 0.915 0.395 1.629 0.631 2.186 0.808 0.919 0.292 1.755 0.251 2.414 0.152 0.737-0.11 2.267-0.927 2.587-1.822s0.32-1.663 0.224-1.822c-0.096-0.159-0.351-0.256-0.733-0.446z"></path>
+        </svg>
+    </a>
+    
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p><strong style="font-family: 'Bebas Neue', cursive; font-size: 1.5rem; color: #ff6b35;">Hot Dog Express</strong></p>
+        <p>Los mejores perros calientes de Bucaramanga</p>
+        <p>📞 315 467 4742 | 📍 Calle 45 #23-67</p>
+        <div class="social-links">
+            <a href="#" target="_blank">Facebook</a>
+            <a href="#" target="_blank">Instagram</a>
+            <a href="#" target="_blank">TikTok</a>
+        </div>
+        <p style="margin-top: 1.5rem; font-size: 0.9rem; color: #888;">
+            © 2024 Hot Dog Express - Todos los derechos reservados
+        </p>
+    </footer>
+    
+    <script>
+        // Menú hamburguesa móvil
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+        
+        // Scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Cerrar menú móvil después de click
+                    document.getElementById('navLinks').classList.remove('active');
+                }
+            });
+        });
+        
+        // Formulario de contacto
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nombre = this.nombre.value;
+            const telefono = this.telefono.value;
+            const mensaje = this.mensaje.value;
+            
+            const whatsappMessage = `Hola, soy ${nombre}. ${mensaje}. Mi teléfono es: ${telefono}`;
+            const whatsappURL = `https://wa.me/573154674742?text=${encodeURIComponent(whatsappMessage)}`;
+            
+            window.open(whatsappURL, '_blank');
+            
+            // Limpiar formulario
+            this.reset();
+        });
+    </script>
+
+
+            <script>// Write JavaScript here</script>
+        
+    
+</body>
